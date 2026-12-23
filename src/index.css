@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Premium editorial palette — dark ink, warm ivory, bronze accent */
+  --color-ink-950: #0e0d0b;
+  --color-ink-900: #171613;
+  --color-ink-800: #23211c;
+  --color-ink-700: #343129;
+  --color-ivory-50: #f5f2ea;
+  --color-ivory-100: #ece7d9;
+  --color-ivory-200: #ddd5c0;
+  --color-bronze-400: #cfa96e;
+  --color-bronze-500: #c09553;
+  --color-bronze-600: #a07c3d;
+  --color-ink: #171613;
+
+  /* keep orange scale mapped to bronze for existing class names */
+  --color-orange-400: #cfa96e;
+  --color-orange-500: #c09553;
+  --color-orange-600: #a07c3d;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ink-950);
+  color: var(--color-ivory-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard focus must always be visible (WCAG 2.2) */
+:focus-visible {
+  outline: 2px solid var(--color-bronze-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  cursor: text;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(245 242 234 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
