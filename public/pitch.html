@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HUBB — Your Shop, Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #0e0d0b; color: #f5f2ea;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto;
+    padding: 16mm 14mm; position: relative;
+    display: flex; flex-direction: column;
+  }
+  .bronze { color: #c09553; }
+  .kicker {
+    font-size: 9pt; font-weight: 800; letter-spacing: 0.3em;
+    text-transform: uppercase; color: #c09553;
+  }
+  h1 {
+    font-family: 'Fraunces', serif; font-size: 34pt; font-weight: 600;
+    line-height: 1.1; margin: 4mm 0;
+  }
+  h1 em { font-style: italic; color: #c09553; }
+  .urdu { font-size: 20pt; color: #c09553; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .qr-block { text-align: center; }
+  .qr-block img {
+    width: 34mm; height: 34mm; border-radius: 4mm;
+    border: 1.5mm solid #c09553; background: #fff; padding: 1.5mm;
+  }
+  .qr-block p { font-size: 8pt; color: #c09553; font-weight: 700; margin-top: 2mm; letter-spacing: 0.1em; }
+  .problem {
+    margin: 7mm 0; padding: 5mm 6mm; border: 0.4mm solid rgba(192,149,83,0.35);
+    border-radius: 4mm; background: rgba(192,149,83,0.06);
+  }
+  .problem p { font-size: 10.5pt; line-height: 1.55; color: rgba(245,242,234,0.85); }
+  .stats { display: flex; gap: 4mm; margin: 5mm 0 7mm; }
+  .stat {
+    flex: 1; border: 0.3mm solid rgba(245,242,234,0.12); border-radius: 3.5mm;
+    padding: 4mm; text-align: center; background: #161511;
+  }
+  .stat b { display: block; font-family: 'Fraunces', serif; font-size: 17pt; color: #c09553; }
+  .stat span { font-size: 7.5pt; color: rgba(245,242,234,0.55); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  h2 { font-family: 'Fraunces', serif; font-size: 15pt; font-weight: 600; margin-bottom: 4mm; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-bottom: 7mm; }
+  .feat {
+    border: 0.3mm solid rgba(245,242,234,0.1); border-radius: 3.5mm;
+    padding: 4mm 4.5mm; background: #161511;
+  }
+  .feat b { font-size: 10pt; color: #f5f2ea; display: block; margin-bottom: 1.5mm; }
+  .feat b::before { content: "— "; color: #c09553; }
+  .feat p { font-size: 8.5pt; line-height: 1.5; color: rgba(245,242,234,0.6); }
+  .how { margin-bottom: 7mm; }
+  .steps { display: flex; gap: 3mm; }
+  .step { flex: 1; text-align: center; padding: 3.5mm 2mm; border-radius: 3.5mm; background: #161511; border: 0.3mm solid rgba(245,242,234,0.1); }
+  .step .n {
+    font-family: 'Fraunces', serif; font-size: 15pt; color: #c09553;
+    display: block; margin-bottom: 1.5mm;
+  }
+  .step p { font-size: 8.5pt; line-height: 1.45; color: rgba(245,242,234,0.7); }
+  .owner {
+    display: flex; gap: 5mm; align-items: center;
+    margin-bottom: 7mm; padding: 4.5mm 5mm; border-radius: 4mm;
+    border: 0.5mm solid rgba(192,149,83,0.45); background: rgba(192,149,83,0.08);
+  }
+  .owner .txt { flex: 1; }
+  .owner .txt b { font-size: 10.5pt; color: #f5f2ea; display: block; margin-bottom: 1.5mm; }
+  .owner .txt p { font-size: 8.5pt; line-height: 1.5; color: rgba(245,242,234,0.65); margin-bottom: 2.5mm; }
+  a { color: inherit; text-decoration: none; }
+  .cta a { text-decoration: underline; text-underline-offset: 1mm; }
+  .cred {
+    display: inline-block; font-family: monospace; font-size: 9pt;
+    background: #0e0d0b; border: 0.3mm solid rgba(192,149,83,0.4);
+    border-radius: 2mm; padding: 2mm 3mm; margin-right: 2mm; color: #c09553;
+  }
+  .owner img {
+    width: 26mm; height: 26mm; border-radius: 3mm;
+    border: 1.2mm solid #c09553; background: #fff; padding: 1.2mm; flex-shrink: 0;
+  }
+  .cta {
+    margin-top: auto; padding: 6mm; border-radius: 4mm;
+    background: #c09553; color: #0e0d0b; text-align: center;
+  }
+  .cta h3 { font-family: 'Fraunces', serif; font-size: 16pt; font-weight: 700; margin-bottom: 2mm; }
+  .cta p { font-size: 9.5pt; font-weight: 600; line-height: 1.5; }
+  .cta .url { font-size: 12pt; font-weight: 800; letter-spacing: 0.02em; }
+  .footer-line {
+    margin-top: 4mm; text-align: center; font-size: 7.5pt;
+    color: rgba(245,242,234,0.4); letter-spacing: 0.05em;
+  }
+  @media print {
+    body { background: #0e0d0b; }
+    .page { width: auto; min-height: auto; }
+    @page { size: A4; margin: 0; }
+  }
+  @media screen {
+    body { padding: 10mm 0; }
+    .page { box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div>
+      <p class="kicker">Prepared for</p>
+      <h1>HUBB <span class="urdu">حب</span><br>your shop, <em>online.</em></h1>
+      <p style="font-size:10pt;color:rgba(245,242,234,0.6);margin-top:2mm">Liberty Market, Gulberg III, Lahore</p>
+    </div>
+    <div class="qr-block">
+      <a href="https://hubb-store.vercel.app" target="_blank"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=0e0d0b&bgcolor=ffffff&data=https://hubb-store.vercel.app" alt="Scan to open the live store"></a>
+      <p>SCAN — LIVE DEMO</p>
+    </div>
+  </div>
+
+  <div class="problem">
+    <p><b class="bronze">Right now, HUBB is invisible online.</b> When someone searches for you, Google shows a map pin — and the words <b>"Add website"</b>, because there isn't one. Your reviews prove customers love what you sell. But every evening at 10 PM the shutters come down, and for the next 14 hours your shop cannot earn a single rupee. Meanwhile, the customer in DHA who would happily pay for your boots tonight simply buys from someone she can find.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4.9★</b><span>Your Google rating</span></div>
+    <div class="stat"><b>0</b><span>Websites you have today</span></div>
+    <div class="stat"><b>24/7</b><span>A website never closes</span></div>
+    <div class="stat"><b>0%</b><span>Advance payment needed</span></div>
+  </div>
+
+  <h2>What has already been built for you</h2>
+  <div class="features">
+    <div class="feat"><b>Your name, your identity</b><p>HUBB · حب — the same warm amber-on-black as your shopfront signage. Not a template: your store.</p></div>
+    <div class="feat"><b>Six-photo honesty</b><p>Every pair photographed from all six angles. Customers see exactly what arrives — no surprises, no disputes, no returns drama.</p></div>
+    <div class="feat"><b>Cash on delivery</b><p>No credit cards, no payment gateways, no advance payments. Customer inspects the parcel at the door and pays cash. The way Pakistan actually shops.</p></div>
+    <div class="feat"><b>You run it from your phone</b><p>Add shoes, change prices, put a pair on sale, count stock per size — all from a simple dashboard. If you can use WhatsApp, you can run this store.</p></div>
+    <div class="feat"><b>Orders come to you</b><p>Customer name, phone, address, size — everything in one list. Confirm, ship with Trax or inDrive, mark cash collected. That's the whole job.</p></div>
+    <div class="feat"><b>Your shop stays the hero</b><p>The website shows your Liberty Market address, your hours, and a directions button. Online orders plus more footfall — not one instead of the other.</p></div>
+  </div>
+
+  <div class="how">
+    <h2>How a sale works</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><p>Customer browses your shoes, picks a size, orders in one minute — no account needed</p></div>
+      <div class="step"><span class="n">2</span><p>You confirm on your phone and hand the parcel to Trax or inDrive</p></div>
+      <div class="step"><span class="n">3</span><p>Customer inspects at the doorstep and pays cash. Sale done.</p></div>
+    </div>
+  </div>
+
+  <div class="owner">
+    <div class="txt">
+      <b>Don't take our word for it — run the shop yourself.</b>
+      <p>This demo has a working owner portal, exactly like the one you would use every day. Log in, change a price, hide a product, watch the storefront update. It is yours to play with — nothing you do can break anything.</p>
+      <a class="cred" href="https://hubb-store.vercel.app/owner" target="_blank">hubb-store.vercel.app/owner</a>
+      <span class="cred">bazaarcollective.seller@gmail.com</span>
+      <span class="cred">DemoSeller123!</span>
+    </div>
+    <a href="https://hubb-store.vercel.app/owner" target="_blank"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=0e0d0b&bgcolor=ffffff&data=https://hubb-store.vercel.app/owner" alt="Scan to open the owner portal"></a>
+  </div>
+
+  <div class="cta">
+    <h3>The store is already live. Scan the code — it's yours to try.</h3>
+    <p class="url"><a href="https://hubb-store.vercel.app" target="_blank">hubb-store.vercel.app</a></p>
+    <p style="margin-top:2mm">Browse it. Order something. Then tell us what your real shoes look like —<br>and we'll photograph your actual inventory and hand you the keys.</p>
+  </div>
+
+  <p class="footer-line">HUBB · حب — Shop #2, Block 4C-2, 3 Market, Liberty Market, Gulberg III, Lahore · <a href="https://wa.me/923335944744" target="_blank">+92 333 5944744</a></p>
+
+</div>
+</body>
+</html>
